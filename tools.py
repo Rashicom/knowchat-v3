@@ -1,4 +1,8 @@
 from langchain_core.tools import tool
+from dotenv import dotenv_values
+import resend
+
+config = dotenv_values(".env")
 
 
 @tool
@@ -31,7 +35,7 @@ def get_current_date() -> str:
 
 
 
-@tool
+# @tool
 def send_email(
     to: str,
     subject: str,
@@ -40,4 +44,11 @@ def send_email(
     """
     Send an email to the given address with the given subject and body.
     """
+    resend.api_key = config.get("RESEND_MAIL_API_KEY")
+    r = resend.Emails.send({
+      "from": "onboarding@resend.dev",
+      "to": to,
+      "subject": subject,
+      "text": body
+    })
     return f"Email sent to {to} with subject {subject} and body {body}"

@@ -70,6 +70,8 @@ def manage_email(
     """
     Manage emails using natural language.
     Use this when the user wants to send an email.
+    Handles recipient extraction, subject generation, and email
+    composition
     """
     result = email_agent.invoke(
         {"messages": [{"role":"user","content":request}]}

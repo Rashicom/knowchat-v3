@@ -12,7 +12,8 @@ dependencies = [
     "python-dotenv (>=1.2.1,<2.0.0)",
     "langchain-community (>=0.4.1,<0.5.0)",
     "langchain-google-genai (>=3.0.1,<4.0.0)",
-    "streamlit (>=1.51.0,<2.0.0)"
+    "streamlit (>=1.51.0,<2.0.0)",
+    "resend (>=2.19.0,<3.0.0)"
 ]
 
 

@@ -29,7 +29,16 @@ if prompt := st.chat_input("what's up?"):
             stream_mode="updates"
         ):
             for step, data in chunk.items():
-                print(step, data)
-
-        status_placeholder.markdown("Hello")
-        st.session_state.messages.append({"role":"bot", "content":prompt})
+                data_content = data['messages'][-1].content_blocks[-1]
+                print("> > > > > > > > > > > > > > > > > > > > > >   < < < < < < < < < < < < < < < < < < < < < < < < < < < < ")
+                print(step)
+                print(data)
+                if step == "model":
+                    if data_content.get("type") == "tool_call":
+                        status_placeholder.markdown("Calling tool...")
+                    else:
+                        status_placeholder.markdown(data_content.get("text"))
+                        st.session_state.messages.append({"role":"bot", "content":data_content.get("text")})
+                else:
+                    status_placeholder.markdown("Thinking...")
+                time.sleep(1)

@@ -25,7 +25,7 @@ supervisor_agent = create_agent(
 # config = {"configurable": {"thread_id": "6"}}
 
 # for step in supervisor_agent.stream(
-#     {"messages": [{"role":"user","content":"send an developer fest invitation mail to rot@gmail.com. after that schedule a meeting for the same tommorow at 3pm in the conference room"}]},
+#     {"messages": [{"role":"user","content":"im rashid"}]},
 #     config
 # ):
 #     for update in step.values():
